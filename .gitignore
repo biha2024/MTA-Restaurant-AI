@@ -3,5 +3,4 @@ restaurant.db
 __pycache__/
 *.pyc
 app.backup.py
-app-backup.py
 index copy.html
