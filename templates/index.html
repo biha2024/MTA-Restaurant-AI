@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MTA Restaurant | AI Dining Experience</title>
+  <link rel="stylesheet"
+href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+  <nav class="nav">
+    <div class="logo">🍽 MTA RESTAURANT</div>
+    <div class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#menu">Menu</a>
+      <a href="#booking">Reservations</a>
+      <a href="#about">About</a>
+    </div>
+  </nav>
+
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <div class="eyebrow">Welcome to MTA Restaurant</div>
+      <h1>Experience <span>Extraordinary</span> Dining.</h1>
+      <p>
+        Discover delicious meals, warm hospitality and a smarter
+        dining experience with our AI restaurant assistant.
+      </p>
+      <a href="#booking" class="btn">Request a Table →</a>
+    </div>
+  </section>
+
+  <section class="section" id="menu">
+    <h2 class="section-title">Our Signature Menu</h2>
+    <p class="section-subtitle">
+      Delicious food made for memorable moments.
+    </p>
+
+    <div class="menu-grid">
+      <article class="food-card">
+        <img src="{{ url_for('static', filename='images/burger.jpg') }}"
+     class="food-image"
+     alt="Chicken Burger">
+        <h3>Chicken Burger</h3>
+        <p>Juicy chicken burger with fresh toppings.</p>
+        <div class="price">Rs. 1,500</div>
+      </article>
+
+      <article class="food-card">
+        <img src="{{ url_for('static', filename='images/pizza.jpg') }}"
+     class="food-image" alt="Cheese Pizza">
+        <h3>Cheese Pizza</h3>
+        <p>Delicious pizza with rich melted cheese.</p>
+        <div class="price">Rs. 2,500</div>
+      </article>
+
+      <article class="food-card">
+       <img src="{{ url_for('static', filename='images/Fried-Rice.jpg') }}"
+     class="food-image" alt="Fried Rice">
+        <h3>Fried Rice</h3>
+        <p>Flavorful rice with delicious seasoning.</p>
+        <div class="price">Rs. 1,200</div>
+      </article>
+
+      <article class="food-card">
+        <img src="{{ url_for('static', filename='images/Kottu.jpg') }}"
+     class="food-image" alt="Chicken Kottu">
+        <h3>Chicken Kottu</h3>
+        <p>Sri Lankan-style chicken kottu.</p>
+        <div class="price">Rs. 1,400</div>
+      </article>
+
+      <article class="food-card">
+        <img src="{{ url_for('static', filename='images/pasta.jpg') }}"
+     class="food-image" alt="Pasta">
+        <h3>Pasta</h3>
+        <p>Delicious pasta prepared with care.</p>
+        <div class="price">Rs. 1,800</div>
+      </article>
+    </div>
+
+    <p class="notice" style="text-align:center;margin-top:25px">
+      Demo restaurant menu and sample prices.
+    </p>
+  </section>
+
+  <section class="section" id="booking">
+    <h2 class="section-title">Reserve Your Experience</h2>
+    <p class="section-subtitle">
+      Submit a table reservation request.
+    </p>
+
+    <div class="booking-card">
+      <p class="notice">
+        Demo only. A reservation request does not confirm a table.
+      </p>
+
+      <form class="booking-form" id="bookingForm">
+        <div class="field">
+          <label for="name">Your Name</label>
+          <input id="name" name="name" required maxlength="100">
+        </div>
+
+        <div class="field">
+          <label for="phone">Phone Number</label>
+          <input id="phone" name="phone" type="tel" required maxlength="30">
+        </div>
+
+        <div class="field">
+          <label for="date">Date</label>
+          <input id="date" name="date" type="date" required>
+        </div>
+
+        <div class="field">
+          <label for="time">Time</label>
+          <input id="time" name="time" type="time" required>
+        </div>
+
+        <div class="field full">
+          <label for="guests">Number of Guests</label>
+          <input id="guests" name="guests" type="number"
+                 min="1" max="30" required>
+        </div>
+
+        <button class="btn full" type="submit" id="bookingButton">
+          Request Reservation
+        </button>
+      </form>
+
+      <p id="bookingStatus" role="status"></p>
+    </div>
+  </section>
+
+  <section class="section" id="about">
+    <h2 class="section-title">A Smarter Dining Experience</h2>
+    <p class="section-subtitle">
+      Our AI assistant can help you explore the menu,
+      discover food recommendations and learn about reservations.
+    </p>
+    <p class="notice" style="text-align:center">
+      Demo opening hours: 10:00 AM to 10:00 PM.
+    </p>
+  </section>
+
+  <footer>
+    <p>© MTA Restaurant | AI-Powered Restaurant Demo</p>
+  </footer>
+
+  <button
+    class="chat-toggle"
+    id="chatToggle"
+    type="button"
+    aria-label="Open AI assistant"
+    aria-expanded="false"
+    aria-controls="chatPanel"
+  >🤖</button>
+
+  <section
+    class="chat-panel"
+    id="chatPanel"
+    aria-label="Restaurant AI Assistant"
+  >
+    <div class="chat-header">
+      <strong>🤖 MTA AI Assistant</strong>
+      <button type="button" id="closeChat" aria-label="Close chat">×</button>
+    </div>
+
+    <div class="chat-messages" id="chatMessages"
+         role="log" aria-live="polite">
+      <div class="message bot">
+        Hello! 👋 Welcome to MTA Restaurant.
+        How can I help you today?
+      </div>
+    </div>
+
+    <form class="chat-form" id="chatForm">
+      <input
+        id="messageInput"
+        type="text"
+        placeholder="Ask me anything..."
+        aria-label="Chat message"
+        maxlength="1000"
+        required
+      >
+      <button type="submit" id="sendButton">Send</button>
+    </form>
+  </section>
+
+  <script>
+    const chatToggle = document.getElementById("chatToggle");
+    const chatPanel = document.getElementById("chatPanel");
+    const closeChat = document.getElementById("closeChat");
+    const chatMessages = document.getElementById("chatMessages");
+    const chatForm = document.getElementById("chatForm");
+    const messageInput = document.getElementById("messageInput");
+    const sendButton = document.getElementById("sendButton");
+
+    function setChatOpen(open) {
+      chatPanel.classList.toggle("open", open);
+      chatToggle.setAttribute("aria-expanded", String(open));
+      chatToggle.setAttribute(
+        "aria-label",
+        open ? "Close AI assistant" : "Open AI assistant"
+      );
+
+      if (open) messageInput.focus();
+      else chatToggle.focus();
+    }
+
+    chatToggle.addEventListener("click", () => {
+      setChatOpen(!chatPanel.classList.contains("open"));
+    });
+
+    closeChat.addEventListener("click", () => setChatOpen(false));
+
+    function addMessage(text, type) {
+      const div = document.createElement("div");
+      div.className = "message " + type;
+      div.textContent = text;
+      chatMessages.appendChild(div);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    chatForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      const message = messageInput.value.trim();
+      if (!message) return;
+
+      addMessage(message, "user");
+      messageInput.value = "";
+      sendButton.disabled = true;
+
+      try {
+        const response = await fetch("/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ message })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+          throw new Error(data.reply || data.error || "Request failed.");
+        }
+
+        addMessage(data.reply, "bot");
+      } catch (error) {
+        addMessage(
+          error.message || "Sorry, something went wrong.",
+          "bot"
+        );
+      } finally {
+        sendButton.disabled = false;
+        messageInput.focus();
+      }
+    });
+
+    const bookingForm = document.getElementById("bookingForm");
+    const bookingButton = document.getElementById("bookingButton");
+    const bookingStatus = document.getElementById("bookingStatus");
+
+    bookingForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      bookingButton.disabled = true;
+      bookingStatus.textContent = "Submitting...";
+
+      const data = Object.fromEntries(
+        new FormData(bookingForm).entries()
+      );
+
+      try {
+        const response = await fetch("/reserve", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(data)
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+          throw new Error(result.error || "Request failed.");
+        }
+
+        bookingStatus.textContent = "✅ " + result.message;
+        bookingForm.reset();
+      } catch (error) {
+        bookingStatus.textContent = "❌ " + error.message;
+      } finally {
+        bookingButton.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
